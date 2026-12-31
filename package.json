@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@fontsource/inter": "^6.0.2",
+    "@fontsource/newsreader": "^6.0.3",
+    "@open-pencil/core": "^0.19.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.98.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

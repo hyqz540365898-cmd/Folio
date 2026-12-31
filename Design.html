@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><title>Folio · 设计说明</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 210mm;
+      margin: auto;
+      padding: 15mm 17mm;
+      font:
+        15px/1.78 "PingFang SC",
+        sans-serif;
+      color: #242a23;
+      background: #faf9f4;
+    }
+    header {
+      color: #224e3d;
+      border-bottom: 1px solid #a8b5a7;
+      padding-bottom: 12px;
+      font: 32px Georgia;
+    }
+    span {
+      float: right;
+      font: 14px/40px sans-serif;
+    }
+    h1 {
+      font:
+        600 29px/1.4 "Songti SC",
+        serif;
+      margin: 28px 0 12px;
+    }
+    h2 {
+      color: #214e3d;
+      font-size: 18px;
+      margin: 20px 0 5px;
+    }
+    p {
+      margin: 0;
+    }
+    footer {
+      border-top: 1px solid #aaa;
+      margin-top: 23px;
+      padding-top: 13px;
+      color: #525c51;
+      font-size: 13px;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 22px;
+      }
+    }
+  </style>
+  <header>Folio<span>经典文学阅读　 / 　设计说明</span></header>
+  <h1>隔了几天，怎样接着读下去？</h1>
+  <p>
+    打开《傲慢与偏见》第十二章，读者可能记得上次停在哪一页，却忘了伊丽莎白为什么住在宾利家。如果要先回翻几页，通勤途中仅有的五分钟就过去了。我的假设是，找回情节所需的精力会影响读者是否愿意继续读。五个页面围绕这次中断前后的选择展开。
+  </p>
+  <h2>先找回故事，再回到正文</h2>
+  <p>
+    首页让正在读的书占据首屏。相隔一天再回来，读者可以用一小段文字找回人物关系，也可以直接继续，或关闭自动提醒。短时间离开则直接回到原段。我舍弃了连续签到，因为签到能提醒读者打开应用，却回答不了“她为什么在这里”。一天是原型的测试阈值，仍需验证。
+  </p>
+  <h2>阅读时，把选择留在手边</h2>
+  <p>
+    轻触正文才出现目录、字号和语言等控件。底部留一条操作提示，牺牲少量空间，让首次使用的人能找到设置。切换语言时按段落编号定位，避免译文长短改变页数。阿拉伯文使用从右向左的正文，界面沿用英文。样例中段落逐一对齐，真实译本遇到合段或删节时还需要章节级回退。
+  </p>
+  <h2>用刚读完的感受，决定下一本</h2>
+  <p>
+    发现页用短篇改写帮助读者判断故事是否有趣。读完后，选择想延续的感受，页面只推荐一本并给出内容线索。例如选择温情，会从班纳特姐妹走向《小妇人》的四姐妹。六本书适合手工匹配，读者也能回到书库自行选择。这里的代价是无法用改写判断原作者的文风。
+  </p>
+  <h2>如何判断回顾有没有用</h2>
+  <p>
+    让两组读者隔天回来，一组直接续读，一组可先看回顾。比较两组能否说清人物动机、开始阅读下一段所需的时间，以及随后是否主动回翻。如果回顾增加等待却没改善理解，就保留手动入口，取消自动弹出。
+  </p>
+  <footer>
+    AI 协作　将阅读中断拆成可测试的页面状态，借助 AI 编写 React
+    原型、绘制矢量封面、生成对齐的三语改写并检查移动端截图。回顾仅取当前位置之前的示例段落。正式版本需要另行核对阅读记录、译本授权与剧透边界。
+  </footer>
+</html>
