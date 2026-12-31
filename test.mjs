@@ -1,20 +1,25 @@
 import { chromium } from "playwright-core";
 import fs from "node:fs";
+import { capture } from "./capture.mjs";
+const layers = process.argv.includes("--layers");
+if (layers) fs.mkdirSync(".layers", { recursive: true });
 let browser = await chromium.launch({
   executablePath:
     process.env.HOME +
     "/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell",
 });
-let p = await browser.newPage({
+let context = await browser.newContext({
   viewport: { width: 393, height: 852 },
   deviceScaleFactor: 2,
   reducedMotion: "reduce",
 });
+let p = await context.newPage();
 p.setDefaultTimeout(2700);
 p.on("pageerror", console.error);
 await p.goto("file://" + process.cwd() + "/Folio.html");
 const snap = async (name) => {
   await p.evaluate(() => document.fonts.ready);
+  if (layers) return capture(p, name);
   await p.screenshot({ path: name + ".png" });
   for (const width of [320, 375, 393, 430, 768, 844]) {
     await p.setViewportSize({ width, height: width === 844 ? 390 : 852 });
@@ -96,6 +101,7 @@ console.log(
   await p.locator(".hint").innerText(),
   await p.locator("article").evaluate((el) => el.style.fontSize),
 );
+await p.setViewportSize({ width: 393, height: 852 });
 await p.locator(".hint").click();
 await click("Appearance");
 await click("Night");
@@ -105,9 +111,10 @@ await p.locator(".reader").click({ position: { x: 12, y: 140 } });
 await p.locator(".reader").evaluate((el) => (el.scrollTop = 0));
 await snap("04g Night");
 await p.goto("file://" + process.cwd() + "/Design.html");
-await p.pdf({
-  path: "Design.pdf",
-  preferCSSPageSize: true,
-  printBackground: true,
-});
+if (!layers)
+  await p.pdf({
+    path: "Design.pdf",
+    preferCSSPageSize: true,
+    printBackground: true,
+  });
 await browser.close();
